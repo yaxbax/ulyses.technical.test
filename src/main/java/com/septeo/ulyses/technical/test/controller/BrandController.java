@@ -1,8 +1,9 @@
 package com.septeo.ulyses.technical.test.controller;
 
+import com.septeo.ulyses.technical.test.dto.BrandDto;
 import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.service.BrandService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,31 +15,31 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/brands")
+@RequiredArgsConstructor
 public class BrandController {
 
-    @Autowired
-    private BrandService brandService;
+    private final BrandService brandService;
 
     @GetMapping
-    public ResponseEntity<List<Brand>> getAllBrands() {
+    public ResponseEntity<List<BrandDto>> getAllBrands() {
         return ResponseEntity.ok(brandService.getAllBrands());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Brand> getBrandById(@PathVariable Long id) {
+    public ResponseEntity<BrandDto> getBrandById(@PathVariable Long id) {
         return brandService.getBrandById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<Brand> createBrand(@RequestBody Brand brand) {
-        Brand savedBrand = brandService.saveBrand(brand);
+    public ResponseEntity<BrandDto> createBrand(@RequestBody Brand brand) {
+        BrandDto savedBrand = brandService.saveBrand(brand);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBrand);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Brand> updateBrand(@PathVariable Long id, @RequestBody Brand brand) {
+    public ResponseEntity<BrandDto> updateBrand(@PathVariable Long id, @RequestBody Brand brand) {
         return brandService.getBrandById(id)
                 .map(existingBrand -> {
                     brand.setId(id);
@@ -49,7 +50,7 @@ public class BrandController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBrand(@PathVariable Long id) {
-        if (!brandService.getBrandById(id).isPresent()) {
+        if (brandService.getBrandById(id).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
         brandService.deleteBrand(id);

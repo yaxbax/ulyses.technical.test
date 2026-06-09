@@ -1,11 +1,8 @@
 package com.septeo.ulyses.technical.test.repository;
 
-import com.septeo.ulyses.technical.test.entity.Brand;
 import com.septeo.ulyses.technical.test.entity.Sales;
-import com.septeo.ulyses.technical.test.entity.Vehicle;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,5 +25,21 @@ public interface SalesRepository {
      * @return an Optional containing the sale if found, or empty if not found
      */
     Optional<Sales> findById(Long id);
+
+    /**
+     * Find all sales for a given brand.
+     *
+     * @param brandId the ID of the brand
+     * @return a list of the brand's sales (empty if none)
+     */
+    List<Sales> findByBrandId(Long brandId);
+
+    /**
+     * Find all sales for a given vehicle.
+     *
+     * @param vehicleId the ID of the vehicle
+     * @return a list of the vehicle's sales (empty if none)
+     */
+    List<Sales> findByVehicleId(Long vehicleId);
 
 }
